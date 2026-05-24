@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Goa Plan - Interactive Travel Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: {
+                            50: '#f0f9fa',
+                            100: '#dcf0f3',
+                            500: '#14b8a6',
+                            800: '#0f766e',
+                            900: '#115e59',
+                        },
+                        sunset: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        },
+                        sand: {
+                            50: '#fffdf9',
+                            100: '#fdf8ec',
+                            200: '#faedd0',
+                            300: '#f5dbab',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth custom transitions and scrollbar hides */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .bounce-subtle {
+            animation: bounceSubtle 3s infinite;
+        }
+        @keyframes bounceSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        /* Custom iOS click feedback prevention */
+        a, button, div {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-slate-800 font-sans min-h-screen pb-24">
+
+    <!-- Hero Header / Travel Badge -->
+    <header class="relative bg-gradient-to-b from-ocean-900 to-ocean-800 text-white rounded-b-[2.5rem] px-6 pt-10 pb-16 overflow-hidden shadow-xl">
+        <!-- Background SVG Deco Grid -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <!-- Sunset glow element -->
+        <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-sunset-500 blur-3xl opacity-30"></div>
+        <div class="absolute -left-16 -bottom-16 w-48 h-48 rounded-full bg-ocean-500 blur-3xl opacity-20"></div>
+
+        <div class="relative max-w-md mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md text-sunset-100 border border-white/10">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-sunset-500"></i> Oct 24th – 29th
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Active Trip
+                </span>
+            </div>
+            
+            <h1 class="font-serif text-5xl font-extrabold tracking-wide mb-1 text-sand-50 drop-shadow">
+                Goa Plan
+            </h1>
+            <p class="text-sm font-medium text-ocean-100/90 tracking-wider uppercase mb-6">
+                Best Mix of Hidden + Famous Goa
+            </p>
+
+            <!-- Sticky Quick Specs Panel -->
+            <div class="grid grid-cols-2 gap-3.5 bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/15 text-xs text-slate-100 shadow-lg">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 rounded-xl bg-white/10 text-sunset-500">
+                        <i data-lucide="car" class="w-4 h-4 text-sunset-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-white/60 text-[10px] uppercase font-bold tracking-wider">Drive Mode</p>
+                        <p class="font-bold text-white">Self Drive Innova</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 rounded-xl bg-white/10 text-ocean-400">
+                        <i data-lucide="hotel" class="w-4 h-4 text-ocean-300"></i>
+                    </div>
+                    <div>
+                        <p class="text-white/60 text-[10px] uppercase font-bold tracking-wider">Base Camp</p>
+                        <p class="font-bold text-white">Fairfield Marriott</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 col-span-2 pt-2 border-t border-white/10">
+                    <div class="p-2 rounded-xl bg-white/10 text-emerald-400">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    </div>
+                    <div class="flex-1 flex justify-between items-center">
+                        <div>
+                            <p class="text-white/60 text-[10px] uppercase font-bold tracking-wider">General Rule</p>
+                            <p class="font-bold text-white text-[11px]">No Drinking & Safe Travel</p>
+                        </div>
+                        <span class="text-[10px] bg-sunset-600/30 text-sunset-300 px-2 py-0.5 rounded font-bold uppercase tracking-wider">Safe Trip</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Global Toast System -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white py-3 px-5 rounded-2xl shadow-xl flex items-center gap-3 transition-all duration-300 transform scale-0 opacity-0 max-w-sm w-[90%]">
+        <i data-lucide="check-circle" class="text-emerald-400 shrink-0 w-5 h-5"></i>
+        <p id="toast-text" class="text-xs font-semibold"></p>
+    </div>
+
+    <!-- Main Mobile Content Area -->
+    <main class="max-w-md mx-auto px-4 -mt-8 relative z-10 space-y-6">
+
+        <!-- Navigation Tabs / Pills -->
+        <nav class="flex p-1 bg-white shadow-md rounded-2xl border border-slate-100 overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('itinerary')" id="tab-btn-itinerary" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all duration-200 bg-ocean-800 text-white shadow-sm">
+                <i data-lucide="compass" class="w-4 h-4"></i> Itinerary
+            </button>
+            <button onclick="switchTab('explore')" id="tab-btn-explore" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all duration-200 text-slate-500 hover:text-slate-800">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> Explore
+            </button>
+            <button onclick="switchTab('planner')" id="tab-btn-planner" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all duration-200 text-slate-500 hover:text-slate-800">
+                <i data-lucide="check-square" class="w-4 h-4"></i> Planner
+            </button>
+        </nav>
+
+        <!-- ==================== TAB 1: ITINERARY ==================== -->
+        <div id="tab-content-itinerary" class="space-y-6">
+            <!-- Day Selector Row -->
+            <div class="flex items-center justify-between">
+                <h2 class="font-serif text-2xl font-bold text-slate-800">The Journey</h2>
+                <span class="text-xs text-ocean-800 bg-ocean-100 font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                    <span id="itinerary-progress-count">0/6</span> Days Complete
+                </span>
+            </div>
+
+            <!-- Horizontal Day Scroller -->
+            <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar -mx-4 px-4">
+                <button onclick="selectDay(1)" id="day-pill-1" class="day-pill flex-shrink-0 bg-ocean-800 text-white rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-transparent">
+                    <span class="block text-[10px] uppercase font-bold tracking-widest opacity-80">Day</span>
+                    <span class="block text-xl font-black">01</span>
+                </button>
+                <button onclick="selectDay(2)" id="day-pill-2" class="day-pill flex-shrink-0 bg-white text-slate-500 rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-slate-100">
+                    <span class="block text-[10px] uppercase font-bold tracking-widest">Day</span>
+                    <span class="block text-xl font-black text-slate-800">02</span>
+                </button>
+                <button onclick="selectDay(3)" id="day-pill-3" class="day-pill flex-shrink-0 bg-white text-slate-500 rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-slate-100">
+                    <span class="block text-[10px] uppercase font-bold tracking-widest">Day</span>
+                    <span class="block text-xl font-black text-slate-800">03</span>
+                </button>
+                <button onclick="selectDay(4)" id="day-pill-4" class="day-pill flex-shrink-0 bg-white text-slate-500 rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-slate-100">
+                    <span class="block text-[10px] uppercase font-bold tracking-widest">Day</span>
+                    <span class="block text-xl font-black text-slate-800">04</span>
+                </button>
+                <button onclick="selectDay(5)" id="day-pill-5" class="day-pill flex-shrink-0 bg-white text-slate-500 rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-slate-100">
+                    <span class="block text-[10px] uppercase font-bold tracking-widest">Day</span>
+                    <span class="block text-xl font-black text-slate-800">05</span>
+                </button>
+                <button onclick="selectDay(6)" id="day-pill-6" class="day-pill flex-shrink-0 bg-white text-slate-500 rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-slate-100">
+                    <span class="block text-[10px] uppercase font-bold tracking-widest">Day</span>
+                    <span class="block text-xl font-black text-slate-800">06</span>
+                </button>
+            </div>
+
+            <!-- Active Day Summary Bar -->
+            <div class="bg-gradient-to-r from-sunset-50 to-orange-100/60 border border-sunset-100 rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div>
+                    <h3 id="day-title" class="text-sm font-bold text-slate-800">Day 1: Arrival & Slow North Goa</h3>
+                    <p id="day-theme" class="text-xs text-sunset-700 font-semibold mt-0.5">Explore at a relaxed pace</p>
+                </div>
+                <button onclick="toggleDayCompleted()" id="day-status-btn" class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-slate-400"></i> Done
+                </button>
+            </div>
+
+            <!-- Dynamic Day Cards List -->
+            <div id="day-events-list" class="space-y-4">
+                <!-- Day events are generated here dynamically by Javascript -->
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: EXPLORE DIRECTORY ==================== -->
+        <div id="tab-content-explore" class="hidden space-y-6">
+            <div class="flex flex-col gap-2">
+                <h2 class="font-serif text-2xl font-bold text-slate-800">Local Directory</h2>
+                <p class="text-xs text-slate-500">Quick-tap filter to browse best curated places with absolute coordinates.</p>
+            </div>
+
+            <!-- Custom Category Filter Scroller -->
+            <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar -mx-4 px-4">
+                <button onclick="filterExplore('all')" id="filter-explore-all" class="explore-filter-btn flex-shrink-0 bg-ocean-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all">
+                    All
+                </button>
+                <button onclick="filterExplore('beaches')" id="filter-explore-beaches" class="explore-filter-btn flex-shrink-0 bg-white text-slate-600 border border-slate-100 px-4 py-2 rounded-xl text-xs font-bold transition-all">
+                    🌴 Beaches
+                </button>
+                <button onclick="filterExplore('food')" id="filter-explore-food" class="explore-filter-btn flex-shrink-0 bg-white text-slate-600 border border-slate-100 px-4 py-2 rounded-xl text-xs font-bold transition-all">
+                    ☕ Food / Cafes
+                </button>
+                <button onclick="filterExplore('sunset')" id="filter-explore-sunset" class="explore-filter-btn flex-shrink-0 bg-white text-slate-600 border border-slate-100 px-4 py-2 rounded-xl text-xs font-bold transition-all">
+                    🌅 Sunset Spots
+                </button>
+                <button onclick="filterExplore('nightlife')" id="filter-explore-nightlife" class="explore-filter-btn flex-shrink-0 bg-white text-slate-600 border border-slate-100 px-4 py-2 rounded-xl text-xs font-bold transition-all">
+                    ✨ Nightlife
+                </button>
+            </div>
+
+            <!-- Explore Grid Items -->
+            <div id="explore-items-container" class="space-y-3.5">
+                <!-- Dynamically populated explore cards -->
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: PLANNER & CHECKLIST ==================== -->
+        <div id="tab-content-planner" class="hidden space-y-6">
+            <!-- Travel Tips Section -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                    <div class="p-2 rounded-xl bg-orange-100 text-orange-700">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-slate-800">Crucial Driving Tips</h3>
+                        <p class="text-[10px] text-slate-400">Essential rules for driving safely in Goa</p>
+                    </div>
+                </div>
+                <div class="grid gap-3 text-xs">
+                    <div class="flex items-start gap-2.5">
+                        <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-[10px]">1</span>
+                        <p class="text-slate-600 leading-relaxed"><strong class="text-slate-800">Narrow Roads:</strong> North Goa lanes are narrow and winding. Drive carefully and give passage priority.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-[10px]">2</span>
+                        <p class="text-slate-600 leading-relaxed"><strong class="text-slate-800">Avoid Baga Peak Hours:</strong> Calangute and Baga choke post 6:00 PM. Park further away and walk to beaches.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-[10px]">3</span>
+                        <p class="text-slate-600 leading-relaxed"><strong class="text-slate-800">South vs North Comfort:</strong> South Goa roads are vastly wider, comfortable, and perfect for relaxed cruising.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-[10px]">4</span>
+                        <p class="text-slate-600 leading-relaxed"><strong class="text-slate-800">Fuel Strategy:</strong> Always keep tank half full before long transits to South Goa or Tambdi Surla forest zones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Vibe Tips -->
+            <div class="bg-gradient-to-r from-ocean-800 to-ocean-900 rounded-3xl p-5 text-white space-y-4 shadow-md relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-white/5 rounded-full blur-xl pointer-events-none"></div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-sunset-400"></i>
+                    <h3 class="font-serif text-lg font-bold text-sand-100">Slow Vibe Wisdom</h3>
+                </div>
+                <ul class="text-xs text-teal-100 space-y-2.5 list-disc list-inside leading-relaxed">
+                    <li>Try authentic Goan breakfast (Poi/Ros Omelette) at least once.</li>
+                    <li>Leave 30% of your day unplanned to just explore random coastline.</li>
+                    <li>Keep highly hydrated—coastal heat during transition drives is strong.</li>
+                </ul>
+            </div>
+
+            <!-- Packing & Prep Interactive Checklist -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 rounded-xl bg-teal-50 text-teal-700">
+                            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-slate-800">Departure Checklist</h3>
+                            <p class="text-[10px] text-slate-400">Preparation tracker</p>
+                        </div>
+                    </div>
+                    <!-- Checklist Count badge -->
+                    <span id="checklist-progress-badge" class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full font-bold">0/0</span>
+                </div>
+
+                <!-- Custom Progress bar -->
+                <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div id="checklist-progress-bar" class="h-full bg-sunset-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Interactive List -->
+                <div id="checklist-items" class="space-y-3 pt-2">
+                    <!-- Dynamic Checklist goes here -->
+                </div>
+
+                <!-- Add custom item input -->
+                <div class="flex gap-2 pt-2">
+                    <input type="text" id="new-item-input" placeholder="Add custom item..." class="flex-1 text-xs border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-ocean-500 transition-colors">
+                    <button onclick="addCustomChecklistItem()" class="bg-ocean-800 hover:bg-ocean-900 text-white rounded-xl px-4 py-2 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Navigation / Quick Info Modal (Universal Bottom Sheet) -->
+    <div id="detail-sheet" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end justify-center transition-opacity duration-300 pointer-events-none opacity-0">
+        <div id="sheet-body" class="bg-white w-full max-w-md rounded-t-[2.5rem] p-6 pb-8 space-y-6 transition-transform duration-300 translate-y-full shadow-2xl relative">
+            
+            <!-- Handle strip -->
+            <div class="w-12 h-1 bg-slate-200 rounded-full mx-auto -mt-2"></div>
+
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="sheet-category" class="text-[10px] tracking-wider uppercase font-extrabold text-sunset-600 bg-sunset-50 px-2.5 py-1 rounded-md">Category</span>
+                    <h4 id="sheet-title" class="font-serif text-2xl font-black text-slate-800 mt-2">Location Title</h4>
+                </div>
+                <button onclick="closeSheet()" class="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="space-y-4">
+                <p id="sheet-desc" class="text-xs text-slate-600 leading-relaxed">Description and interesting snippets about this location go here.</p>
+                
+                <!-- Quick Info Tags -->
+                <div id="sheet-features" class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-500">
+                    <!-- Dynamic tags -->
+                </div>
+
+                <!-- Map Action Panel -->
+                <div class="bg-sand-100/70 border border-sand-200 p-4 rounded-2xl flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2.5 rounded-xl bg-orange-100 text-orange-600">
+                            <i data-lucide="map" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Navigation</p>
+                            <p class="text-xs font-bold text-slate-700">Accurate Google Coordinates</p>
+                        </div>
+                    </div>
+                    <a id="sheet-map-link" href="#" target="_blank" class="bg-ocean-800 hover:bg-ocean-900 text-white px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                        <i data-lucide="external-link" class="w-4 h-4"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Bottom Bar for Easy Mobile Swapping -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-100 py-3.5 px-6 shadow-[0_-4px_10px_rgba(0,0,0,0.04)] flex justify-around max-w-md mx-auto rounded-t-3xl">
+        <button onclick="switchTab('itinerary')" id="nav-bottom-itinerary" class="flex flex-col items-center gap-1 text-ocean-800 transition-colors">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Itinerary</span>
+        </button>
+        <button onclick="switchTab('explore')" id="nav-bottom-explore" class="flex flex-col items-center gap-1 text-slate-400 transition-colors">
+            <i data-lucide="map" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Directory</span>
+        </button>
+        <button onclick="switchTab('planner')" id="nav-bottom-planner" class="flex flex-col items-center gap-1 text-slate-400 transition-colors">
+            <i data-lucide="check-square" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Planner</span>
+        </button>
+    </div>
+
+    <!-- Data Injection and Core Interactive JS logic -->
+    <script>
+        // Itinerary Dataset
+        const itineraryData = {
+            1: {
+                title: "Day 1: Arrival & Slow North Goa",
+                theme: "Settle in, Sunset & Light Vibes",
+                events: [
+                    {
+                        time: "Morning Flight Arrival",
+                        title: "Land at MOPA Airport",
+                        subtitle: "Manohar International Airport",
+                        desc: "Collect your self-drive Innova and drive slowly and safely down toward Calangute.",
+                        category: "Transport",
+                        tag: "MOPA",
+                        map: "https://www.google.com/maps/search/?api=1&query=Manohar+International+Airport+MOPA+Goa"
+                    },
+                    {
+                        time: "Brunch/Cafe Stop",
+                        title: "Brunch at Mojigao",
+                        subtitle: "Forest Cafe Vibe in Assagao",
+                        desc: "Enjoy an incredible rustic woodside brunch experience in the woods of Assagao. Great espresso and sourdough treats.",
+                        category: "Cafe",
+                        tag: "Top Recommended",
+                        map: "https://www.google.com/maps/search/?api=1&query=Mojigao+Assagao+Goa",
+                        alts: ["Cafe Cotinga (Anjuna)", "Caravela Cafe and Bistro", "The Royal Cafe"]
+                    },
+                    {
+                        time: "Afternoon Rest",
+                        title: "Check-In & Relax at Fairfield by Marriott",
+                        subtitle: "Located in Calangute Base Camp",
+                        desc: "Check in, settle the luggage, refresh after the journey, and rest to gear up for sunset.",
+                        category: "Hotel",
+                        tag: "Base BaseCamp",
+                        map: "https://www.google.com/maps/search/?api=1&query=Fairfield+by+Marriott+Goa+Calangute"
+                    },
+                    {
+                        time: "Sunset",
+                        title: "Vagator Beach Sunset Point",
+                        subtitle: "Iconic red cliffs view",
+                        desc: "Stunning rocky cliffside views. Perfect backdrop of the horizon, waves crashing against coastal rocks.",
+                        category: "Sunset",
+                        tag: "Scenic",
+                        map: "https://www.google.com/maps/search/?api=1&query=Vagator+Beach+Sunset+Point+Goa"
+                    },
+                    {
+                        time: "Nightlife / Dining",
+                        title: "North Goa Hotspots",
+                        subtitle: "Famous high-vibe clubs",
+                        desc: "Take a safe stroll near Club Titos, Vagalume, or SinQ. (Reminder: enjoy the music, ambiance, and keep it safe!)",
+                        category: "Nightlife",
+                        tag: "Party Beats",
+                        map: "https://www.google.com/maps/search/?api=1&query=Club+Titos+Baga+Goa"
+                    }
+                ]
+            },
+            2: {
+                title: "Day 2: Hidden North Goa",
+                theme: "Real Goa - Island & Secret Backwaters",
+                events: [
+                    {
+                        time: "Morning",
+                        title: "Explore Divar Island",
+                        subtitle: "Quiet Heritage Experience",
+                        desc: "Catch the quick vehicle ferry to Divar. Scenic winding roads, beautiful old Portuguese villas, and ancient churches.",
+                        category: "Heritage",
+                        tag: "Must Visit",
+                        map: "https://www.google.com/maps/search/?api=1&query=Divar+Island+Ferry+Terminal+Goa"
+                    },
+                    {
+                        time: "Lunch / Dinner",
+                        title: "Authentic Goan Culinary Stop",
+                        subtitle: "Maka Zai Goan Restaurant",
+                        desc: "Delightful local preparations. Alternatively, check out Adlem Goi or the highly rated Peep Kitchen.",
+                        category: "Food",
+                        tag: "Local Delicacies",
+                        map: "https://www.google.com/maps/search/?api=1&query=Maka+Zai+Goan+Restaurant+Goa",
+                        alts: ["Adlem Goi Restaurant", "Peep Kitchen Panaji"]
+                    },
+                    {
+                        time: "Evening Chill",
+                        title: "Ashwem & Morjim Beach Coastline",
+                        subtitle: "North's Most Serene Shoreline",
+                        desc: "Soak in the serene beach waves. Morjim and Ashwem are much cleaner, wider, and vastly quieter than Baga.",
+                        category: "Beach",
+                        tag: "Sunset Views",
+                        map: "https://www.google.com/maps/search/?api=1&query=Morjim+Beach+Goa"
+                    }
+                ]
+            },
+            3: {
+                title: "Day 3: Nature + Peaceful Interior",
+                theme: "Goa Beyond Beaches - Forest & Waterfalls",
+                events: [
+                    {
+                        time: "Early Morning",
+                        title: "Tambdi Surla Temple",
+                        subtitle: "12th-Century Carved Mahadev Temple",
+                        desc: "Surrounded by deep jungle. Walk through historical pathways inside Mollem National Park.",
+                        category: "Nature",
+                        tag: "Divine Heritage",
+                        map: "https://www.google.com/maps/search/?api=1&query=Tambdi+Surla+Mahadev+Temple+Goa"
+                    },
+                    {
+                        time: "Midday Trip",
+                        title: "Mollem National Park & Dudhsagar Views",
+                        subtitle: "Western Ghats Splendor",
+                        desc: "Incredible lush trails. Highly recommended for nature enthusiasts and peace seekers.",
+                        category: "Nature",
+                        tag: "Forest Escape",
+                        map: "https://www.google.com/maps/search/?api=1&query=Mollem+National+Park+Goa"
+                    },
+                    {
+                        time: "Evening Cafe",
+                        title: "Relax at Jungle Café",
+                        subtitle: "Lush botanical dining",
+                        desc: "Enjoy comfortable, clean beverages and local bites nestled in a tropical green forest garden setting.",
+                        category: "Cafe",
+                        tag: "Relaxing Vibe",
+                        map: "https://www.google.com/maps/search/?api=1&query=Jungle+Cafe+Goa"
+                    }
+                ]
+            },
+            4: {
+                title: "Day 4: South Goa Pristine Beaches",
+                theme: "Quiet, White Sand & Serenity",
+                events: [
+                    {
+                        time: "Early Morning Departure",
+                        title: "Drive to South Goa Beaches",
+                        subtitle: "Scenic road transition to the South",
+                        desc: "Start your drive early to avoid traffic bottlenecks. South Goa roads are wider and extremely pleasant to drive on.",
+                        category: "Transport",
+                        tag: "Road Trip",
+                        map: "https://www.google.com/maps/search/?api=1&query=Cabo+de+Rama+Fort+Goa"
+                    },
+                    {
+                        time: "Pristine Cove Check",
+                        title: "Cola Beach & Lagoon",
+                        subtitle: "Hidden gem of South Goa",
+                        desc: "A stunning hidden beach with a pristine blue-water freshwater lagoon winding parallel to the Arabian Sea sandbar.",
+                        category: "Beach",
+                        tag: "Hidden Paradise",
+                        map: "https://www.google.com/maps/search/?api=1&query=Cola+Beach+South+Goa",
+                        alts: ["Agonda Beach", "Butterfly Beach"]
+                    },
+                    {
+                        time: "Afternoon Relax",
+                        title: "Palolem Beach Coastal Walk",
+                        subtitle: "Famous, crescent-shaped cove",
+                        desc: "Warm shallow waters perfect for swimming. Walk up to the floating rock formations or take a small boat ride.",
+                        category: "Beach",
+                        tag: "Iconic Beach",
+                        map: "https://www.google.com/maps/search/?api=1&query=Palolem+Beach+South+Goa"
+                    },
+                    {
+                        time: "Sunset",
+                        title: "Betul Sunset View Point",
+                        subtitle: "Betul Lighthouse scenic vista",
+                        desc: "Outstanding dramatic sunset view where the river meets the vast open ocean. Excellent photographic vantage.",
+                        category: "Sunset",
+                        tag: "Unparalleled View",
+                        map: "https://www.google.com/maps/search/?api=1&query=Betul+Lighthouse+Sunset+View+Point+Goa"
+                    },
+                    {
+                        time: "Dinner Feast",
+                        title: "Legendary Martin's Corner",
+                        subtitle: "World Famous Goan Diner in Betalbatim",
+                        desc: "Indulge in live music, magnificent sea food preparations, and a bustling legendary Goan family vibe.",
+                        category: "Food",
+                        tag: "Must Eat Here",
+                        map: "https://www.google.com/maps/search/?api=1&query=Martin's+Corner+Betalbatim+Goa"
+                    }
+                ]
+            },
+            5: {
+                title: "Day 5: Final Chill & Town Tour",
+                theme: "Colorful Heritage & Panjim Walk",
+                events: [
+                    {
+                        time: "Morning Tour",
+                        title: "Panjim Latin Quarter Exploration",
+                        subtitle: "Fontainhas colorful streets",
+                        desc: "Explore historic bright pastel houses, winding cobblestone streets, Portuguese architecture, and local bakeries.",
+                        category: "Heritage",
+                        tag: "Photogenic Quarter",
+                        map: "https://www.google.com/maps/search/?api=1&query=Fontainhas+Latin+Quarter+Panaji+Goa"
+                    },
+                    {
+                        time: "Brunch/Cafe",
+                        title: "Cafe Caravela or Artjuna",
+                        subtitle: "Fresh artisan brew",
+                        desc: "Enjoy handcrafted coffee and fresh pastries. Take a leisure stroll around the local craft boutiques.",
+                        category: "Cafe",
+                        tag: "Local Brews",
+                        map: "https://www.google.com/maps/search/?api=1&query=Caravela+Cafe+and+Bistro+Panaji+Goa"
+                    },
+                    {
+                        time: "Sunset Calm",
+                        title: "Relax at Mandrem Beach",
+                        subtitle: "Unmatched wide sandy shoreline",
+                        desc: "Unwind on the beach beds, listen to acoustic music from beachside cafes, and watch the peaceful crimson sky.",
+                        category: "Beach",
+                        tag: "Highly Peaceful",
+                        map: "https://www.google.com/maps/search/?api=1&query=Mandrem+Beach+Goa"
+                    }
+                ]
+            },
+            6: {
+                title: "Day 6: Checkout & Drive Home",
+                theme: "Final Souvenirs & Sunset Cruise",
+                events: [
+                    {
+                        time: "Morning Checkout",
+                        title: "Checkout & Leisurely Breakfast",
+                        subtitle: "Fairfield Calangute base departure",
+                        desc: "Pack bags, checkout smoothly by noon, and stop over at a pleasant beach cafe for brunch.",
+                        category: "Hotel",
+                        tag: "Smooth Exit",
+                        map: "https://www.google.com/maps/search/?api=1&query=Fairfield+by+Marriott+Goa+Calangute"
+                    },
+                    {
+                        time: "Afternoon Activity",
+                        title: "Souvenir Hunting & Local Markets",
+                        subtitle: "Panjim & Mapusa handicraft shopping",
+                        desc: "Collect Goan spices, local Feni, fresh cashews, and custom handicraft collectibles from Panjim boutique shops.",
+                        category: "Shopping",
+                        tag: "Local Crafts",
+                        map: "https://www.google.com/maps/search/?api=1&query=Fontainhas+Latin+Quarter+Panaji+Goa"
+                    },
+                    {
+                        time: "6:00 PM Drive Start",
+                        title: "Relaxed Drive back to MOPA",
+                        subtitle: "Safe return cruise through highways",
+                        desc: "Start driving back toward MOPA Airport ahead of schedule to safely refuel and return the self-drive vehicle.",
+                        category: "Transport",
+                        tag: "Safe Trip Wrap",
+                        map: "https://www.google.com/maps/search/?api=1&query=Manohar+International+Airport+MOPA+Goa"
+                    },
+                    {
+                        time: "10:00 PM Departure",
+                        title: "Flight Departure from MOPA",
+                        subtitle: "Head back with beautiful memories",
+                        desc: "Boarding call at Mopa airport. Go slow, relax and cherish the infinite memories of Goa!",
+                        category: "Flight",
+                        tag: "Homeward Bound",
+                        map: "https://www.google.com/maps/search/?api=1&query=Manohar+International+Airport+MOPA+Goa"
+                    }
+                ]
+            }
+        };
+
+        // Explore Directory Dataset
+        const exploreDirectory = [
+            // Beaches
+            { name: "Cola Beach", category: "beaches", sub: "Hidden Cove & Lagoon", desc: "Has an incredible blue water fresh lagoon parallel to the sea.", map: "https://www.google.com/maps/search/?api=1&query=Cola+Beach+South+Goa" },
+            { name: "Agonda Beach", category: "beaches", sub: "Lush Quiet Shoreline", desc: "Wider, clean, extremely quiet beach strip in South Goa.", map: "https://www.google.com/maps/search/?api=1&query=Agonda+Beach+South+Goa" },
+            { name: "Mandrem Beach", category: "beaches", sub: "Serene & Flat Beach", desc: "Highly peaceful, pristine water, beautiful beach bridge views.", map: "https://www.google.com/maps/search/?api=1&query=Mandrem+Beach+Goa" },
+            { name: "Ashwem Beach", category: "beaches", sub: "Sleek and Trendy Clean", desc: "Boutique cafes, gentle tides, beautiful sunset walk path.", map: "https://www.google.com/maps/search/?api=1&query=Ashwem+Beach+Goa" },
+            { name: "Morjim Beach", category: "beaches", sub: "Olive Ridley Nesting Ground", desc: "Wide river mouth meet ocean view, spectacular sunset horizon.", map: "https://www.google.com/maps/search/?api=1&query=Morjim+Beach+Goa" },
+            { name: "Butterfly Beach", category: "beaches", sub: "Exclusive Rocky Cove", desc: "Only accessible by short trek or local boat. Unrivaled natural beauty.", map: "https://www.google.com/maps/search/?api=1&query=Butterfly+Beach+Goa" },
+            { name: "Vagator Beach", category: "beaches", sub: "Cliffs and Famous Sunsets", desc: "Has beautiful reddish rocky cliff sides looking down at waves.", map: "https://www.google.com/maps/search/?api=1&query=Vagator+Beach+Sunset+Point+Goa" },
+            { name: "Palolem Beach", category: "beaches", sub: "Crescent Bay of South", desc: "Stunning, crescent-shaped cove. Highly swimmable flat waters.", map: "https://www.google.com/maps/search/?api=1&query=Palolem+Beach+South+Goa" },
+            { name: "Calangute Beach", category: "beaches", sub: "Action Packed Strip", desc: "Highly popular beach right next to base hotel. Plenty of local stalls.", map: "https://www.google.com/maps/search/?api=1&query=Calangute+Beach+Goa" },
+            
+            // Food Places
+            { name: "Mojigao", category: "food", sub: "Eco Jungle Cafe", desc: "Breakfast inside deep forest vibes in Assagao.", map: "https://www.google.com/maps/search/?api=1&query=Mojigao+Assagao+Goa" },
+            { name: "Martin's Corner", category: "food", sub: "Legendary Goan Diner", desc: "Fabulous authentic local seafood, bustling music ambiance.", map: "https://www.google.com/maps/search/?api=1&query=Martin's+Corner+Betalbatim+Goa" },
+            { name: "Maka Zai", category: "food", sub: "Premium Goan Culinary", desc: "Authentic spices and handcrafted feni cocktails.", map: "https://www.google.com/maps/search/?api=1&query=Maka+Zai+Goan+Restaurant+Goa" },
+            { name: "Artjuna", category: "food", sub: "Lifestyle Garden Cafe", desc: "Sourdough, Mediterranean, lush shaded garden in Anjuna.", map: "https://www.google.com/maps/search/?api=1&query=Artjuna+Anjuna+Goa" },
+            { name: "Cafe Cotinga", category: "food", sub: "Boutique Pastel Bistro", desc: "Great dessert display, cozy warm lightning in Anjuna.", map: "https://www.google.com/maps/search/?api=1&query=Cafe+Cotinga+Anjuna+Goa" },
+            { name: "Baba Au Rhum", category: "food", sub: "Iconic Forest Bakery", desc: "Famous pizzas, artisan croissants and bustling hipster vibe.", map: "https://www.google.com/maps/search/?api=1&query=Baba+Au+Rhum+Anjuna+Goa" },
+            { name: "Peep Kitchen", category: "food", sub: "Modern Goan Bistro", desc: "Famous for modern take on classic Goan curry thalis.", map: "https://www.google.com/maps/search/?api=1&query=Peep+Kitchen+Panaji+Goa" },
+            
+            // Sunsets
+            { name: "Cabo de Rama", category: "sunset", sub: "Cliffs of South Goa", desc: "Overlooking an old Portuguese fort cliff. Dramatic panoramic water views.", map: "https://www.google.com/maps/search/?api=1&query=Cabo+de+Rama+Fort+Goa" },
+            { name: "Betul Viewpoint", category: "sunset", sub: "River-Ocean Confluence", desc: "Quiet lighthouse spot. Breath-taking, dramatic evening scenery.", map: "https://www.google.com/maps/search/?api=1&query=Betul+Lighthouse+Sunset+View+Point+Goa" },
+            
+            // Nightlife
+            { name: "Club Titos", category: "nightlife", sub: "Famous Baga Strip", desc: "The legendary, loud party central lane of North Goa.", map: "https://www.google.com/maps/search/?api=1&query=Club+Titos+Baga+Goa" },
+            { name: "Vagalume Nightclub", category: "nightlife", sub: "Upscale Exotic Lounge", desc: "Stunning forest-like neon setup with top music lineups.", map: "https://www.google.com/maps/search/?api=1&query=Vagalume+Nightclub+Arpora+Goa" },
+            { name: "SinQ Night Club", category: "nightlife", sub: "Polished Poolside Lounge", desc: "Excellent upbeat electronic music and great indoor dancing rooms.", map: "https://www.google.com/maps/search/?api=1&query=SinQ+Night+Club+Candolim+Goa" }
+        ];
+
+        // Starter checklist items
+        const defaultChecklist = [
+            { text: "Download Offline Google Maps of Goa", checked: true },
+            { text: "Physical Driver's License (For Innova)", checked: true },
+            { text: "Comfortable driving slip-ons/shoes", checked: false },
+            { text: "High SPF Sunscreen & Sunglasses", checked: false },
+            { text: "Light beach/breathable linen wear", checked: false },
+            { text: "USB Car Charger for Navigation", checked: false },
+            { text: "Quick-dry microfibre towels", checked: false }
+        ];
+
+        // State variables
+        let currentActiveDay = 1;
+        let dayCompletionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
+        let activeExploreFilter = 'all';
+        let customChecklist = [...defaultChecklist];
+
+        // Load / Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            selectDay(1);
+            renderExploreDirectory();
+            renderChecklist();
+            updateGlobalItineraryProgress();
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all tab content
+            document.getElementById('tab-content-itinerary').classList.add('hidden');
+            document.getElementById('tab-content-explore').classList.add('hidden');
+            document.getElementById('tab-content-planner').classList.add('hidden');
+
+            // Deactivate all tab header buttons
+            const tabs = ['itinerary', 'explore', 'planner'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = "flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all duration-200 text-slate-500 hover:text-slate-800";
+                
+                // Bottom bar buttons sync
+                const bottomBtn = document.getElementById(`nav-bottom-${t}`);
+                bottomBtn.className = "flex flex-col items-center gap-1 text-slate-400 transition-colors";
+            });
+
+            // Show and style active tab
+            document.getElementById(`tab-content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabId}`).className = "flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all duration-200 bg-ocean-800 text-white shadow-sm";
+            document.getElementById(`nav-bottom-${tabId}`).className = "flex flex-col items-center gap-1 text-ocean-800 transition-colors";
+
+            // Scroll screen to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Itinerary Day Selection Logic
+        function selectDay(dayNumber) {
+            currentActiveDay = dayNumber;
+            
+            // Highlight Day Pill
+            const pills = document.querySelectorAll('.day-pill');
+            pills.forEach((p, idx) => {
+                const num = idx + 1;
+                if (num === dayNumber) {
+                    p.className = "day-pill flex-shrink-0 bg-ocean-800 text-white rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-transparent";
+                    p.querySelector('span:last-child').className = "block text-xl font-black text-white";
+                } else {
+                    p.className = "day-pill flex-shrink-0 bg-white text-slate-500 rounded-2xl py-3 px-5 text-center min-w-[76px] transition-all duration-200 shadow-sm border border-slate-100";
+                    p.querySelector('span:last-child').className = "block text-xl font-black text-slate-800";
+                }
+            });
+
+            // Update Active Bar Details
+            const dayMeta = itineraryData[dayNumber];
+            document.getElementById('day-title').textContent = dayMeta.title;
+            document.getElementById('day-theme').textContent = dayMeta.theme;
+
+            // Render Events list
+            renderDayEvents(dayNumber);
+            updateDayDoneBtnUI();
+        }
+
+        // Render events list for active day
+        function renderDayEvents(dayNumber) {
+            const container = document.getElementById('day-events-list');
+            container.innerHTML = '';
+            const events = itineraryData[dayNumber].events;
+
+            events.forEach((event, idx) => {
+                const altsHtml = event.alts ? `
+                    <div class="mt-2.5 pt-2 border-t border-dashed border-slate-100">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Alternative Cafes:</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1">
+                            ${event.alts.map(alt => `<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px] font-medium">${alt}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                let cardIcon = "map-pin";
+                let cardColor = "text-ocean-700 bg-ocean-50";
+                if(event.category === 'Transport' || event.category === 'Flight') {
+                    cardIcon = "plane-takeoff"; cardColor = "text-amber-700 bg-amber-50";
+                } else if(event.category === 'Cafe' || event.category === 'Food') {
+                    cardIcon = "coffee"; cardColor = "text-sunset-700 bg-sunset-50";
+                } else if(event.category === 'Sunset') {
+                    cardIcon = "sun"; cardColor = "text-orange-700 bg-orange-50";
+                } else if(event.category === 'Hotel') {
+                    cardIcon = "home"; cardColor = "text-indigo-700 bg-indigo-50";
+                } else if(event.category === 'Nightlife') {
+                    cardIcon = "music"; cardColor = "text-fuchsia-700 bg-fuchsia-50";
+                }
+
+                const cardMarkup = `
+                    <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_12px_rgba(0,0,0,0.02)] space-y-3 relative overflow-hidden transition-all hover:border-slate-200">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                                    ${event.time}
+                                </span>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-sunset-700 bg-sunset-50 px-2 py-0.5 rounded-full">
+                                ${event.tag}
+                            </span>
+                        </div>
+
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-slate-800 leading-tight">${event.title}</h4>
+                            <p class="text-xs text-slate-400 font-medium mt-0.5">${event.subtitle}</p>
+                        </div>
+
+                        <p class="text-xs text-slate-600 leading-relaxed">${event.desc}</p>
+
+                        ${altsHtml}
+
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                                <span class="p-1.5 rounded-lg ${cardColor}">
+                                    <i data-lucide="${cardIcon}" class="w-4 h-4"></i>
+                                </span>
+                                ${event.category}
+                            </span>
+                            
+                            <a href="${event.map}" target="_blank" class="inline-flex items-center gap-1.5 bg-slate-50 hover:bg-ocean-800 hover:text-white text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border border-slate-100 shadow-sm">
+                                <i data-lucide="map" class="w-3.5 h-3.5"></i> Get Directions
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardMarkup;
+            });
+            lucide.createIcons();
+        }
+
+        // Toggle Done State of Itinerary Day
+        function toggleDayCompleted() {
+            dayCompletionStatus[currentActiveDay] = !dayCompletionStatus[currentActiveDay];
+            updateDayDoneBtnUI();
+            updateGlobalItineraryProgress();
+            
+            if (dayCompletionStatus[currentActiveDay]) {
+                showToast(`Day ${currentActiveDay} marked as visited! Awesome.`);
+            }
+        }
+
+        // Update active Day checkmark button
+        function updateDayDoneBtnUI() {
+            const btn = document.getElementById('day-status-btn');
+            if (dayCompletionStatus[currentActiveDay]) {
+                btn.className = "flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-emerald-500 text-white border-transparent shadow-sm";
+                btn.innerHTML = `<i data-lucide="check-circle" class="w-3.5 h-3.5 text-white"></i> Done!`;
+            } else {
+                btn.className = "flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+                btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-slate-400"></i> Done`;
+            }
+            lucide.createIcons();
+        }
+
+        // Update overall itinerary progress counter
+        function updateGlobalItineraryProgress() {
+            const completedCount = Object.values(dayCompletionStatus).filter(Boolean).length;
+            document.getElementById('itinerary-progress-count').textContent = `${completedCount}/6`;
+        }
+
+        // ==================== EXPLORE TAB DIRECTORY LOGIC ====================
+        function filterExplore(category) {
+            activeExploreFilter = category;
+            
+            // Adjust buttons UI
+            const filterBtns = document.querySelectorAll('.explore-filter-btn');
+            filterBtns.forEach(btn => {
+                if (btn.id === `filter-explore-${category}`) {
+                    btn.className = "explore-filter-btn flex-shrink-0 bg-ocean-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all";
+                } else {
+                    btn.className = "explore-filter-btn flex-shrink-0 bg-white text-slate-600 border border-slate-100 px-4 py-2 rounded-xl text-xs font-bold transition-all";
+                }
+            });
+
+            renderExploreDirectory();
+        }
+
+        function renderExploreDirectory() {
+            const container = document.getElementById('explore-items-container');
+            container.innerHTML = '';
+
+            const filtered = activeExploreFilter === 'all' 
+                ? exploreDirectory 
+                : exploreDirectory.filter(item => item.category === activeExploreFilter);
+
+            if(filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-slate-400 text-xs">
+                        <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
+                        No locations loaded for this category.
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filtered.forEach(item => {
+                let badge = "";
+                if(item.category === 'beaches') badge = "🌴 Beach";
+                else if(item.category === 'food') badge = "☕ Food / Cafe";
+                else if(item.category === 'sunset') badge = "🌅 Sunset";
+                else if(item.category === 'nightlife') badge = "✨ Nightlife";
+
+                const element = `
+                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-[0_4px_10px_rgba(0,0,0,0.01)] flex items-center justify-between gap-4 transition-all hover:border-slate-200">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[9px] tracking-wider uppercase font-extrabold text-slate-400 bg-slate-50 px-2 py-0.5 rounded">${badge}</span>
+                            <h4 class="font-serif text-base font-bold text-slate-800 mt-1.5 truncate">${item.name}</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5 truncate">${item.sub}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button onclick="openLocationDetails('${item.name}')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 transition-colors">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                            <a href="${item.map}" target="_blank" class="p-2.5 rounded-xl bg-ocean-50 text-ocean-800 hover:bg-ocean-100 transition-colors">
+                                <i data-lucide="navigation-2" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += element;
+            });
+            lucide.createIcons();
+        }
+
+        // Location Detail Bottom Sheet Open
+        function openLocationDetails(locationName) {
+            const item = exploreDirectory.find(e => e.name === locationName);
+            if (!item) return;
+
+            document.getElementById('sheet-title').textContent = item.name;
+            document.getElementById('sheet-category').textContent = item.category;
+            document.getElementById('sheet-desc').textContent = item.desc;
+            document.getElementById('sheet-map-link').href = item.map;
+
+            // Generate interactive feature tags based on category
+            const featuresBox = document.getElementById('sheet-features');
+            featuresBox.innerHTML = '';
+            
+            let tags = ["Scenic", "Photo Spot"];
+            if(item.category === 'beaches') tags.push("Fresh Sea Breeze", "Relaxed Walk", "Pristine Sands");
+            else if(item.category === 'food') tags.push("Local Delicacies", "Goan Spice", "Cozy Tables");
+            else if(item.category === 'sunset') tags.push("Dramatic Horizon", "Golden Hour Highlight");
+            else if(item.category === 'nightlife') tags.push("Safe Dancing", "Bustling Beats", "Popular Spot");
+
+            tags.forEach(t => {
+                featuresBox.innerHTML += `
+                    <span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full text-[10px] font-bold"># ${t}</span>
+                `;
+            });
+
+            // Reveal sheet
+            const sheet = document.getElementById('detail-sheet');
+            const sheetBody = document.getElementById('sheet-body');
+            
+            sheet.classList.remove('pointer-events-none', 'opacity-0');
+            sheet.classList.add('opacity-100');
+            sheetBody.classList.remove('translate-y-full');
+            sheetBody.classList.add('translate-y-0');
+        }
+
+        function closeSheet() {
+            const sheet = document.getElementById('detail-sheet');
+            const sheetBody = document.getElementById('sheet-body');
+            
+            sheetBody.classList.add('translate-y-full');
+            sheetBody.classList.remove('translate-y-0');
+            
+            setTimeout(() => {
+                sheet.classList.add('pointer-events-none', 'opacity-0');
+                sheet.classList.remove('opacity-100');
+            }, 300);
+        }
+
+        // ==================== PLANNER CHECKLIST LOGIC ====================
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            container.innerHTML = '';
+
+            customChecklist.forEach((item, idx) => {
+                const markup = `
+                    <div class="flex items-center justify-between gap-3 p-2 rounded-xl hover:bg-slate-50 transition-colors">
+                        <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                            <input type="checkbox" onchange="toggleChecklistCheck(${idx})" ${item.checked ? 'checked' : ''} class="w-4 h-4 text-ocean-800 rounded border-slate-300 focus:ring-ocean-500 transition-all">
+                            <span class="text-xs ${item.checked ? 'line-through text-slate-400' : 'text-slate-700'} font-medium select-none truncate">
+                                ${item.text}
+                            </span>
+                        </label>
+                        <button onclick="removeChecklistItem(${idx})" class="text-slate-300 hover:text-rose-500 p-1 rounded-md transition-colors">
+                            <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += markup;
+            });
+
+            updateChecklistProgressBar();
+            lucide.createIcons();
+        }
+
+        function toggleChecklistCheck(index) {
+            customChecklist[index].checked = !customChecklist[index].checked;
+            renderChecklist();
+        }
+
+        function addCustomChecklistItem() {
+            const input = document.getElementById('new-item-input');
+            const val = input.value.trim();
+            if (val === '') return;
+
+            customChecklist.push({ text: val, checked: false });
+            input.value = '';
+            renderChecklist();
+            showToast("Custom prep item added!");
+        }
+
+        function removeChecklistItem(index) {
+            customChecklist.splice(index, 1);
+            renderChecklist();
+        }
+
+        function updateChecklistProgressBar() {
+            const total = customChecklist.length;
+            const checkedCount = customChecklist.filter(item => item.checked).length;
+            const percentage = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+
+            document.getElementById('checklist-progress-bar').style.width = `${percentage}%`;
+            document.getElementById('checklist-progress-badge').textContent = `${checkedCount}/${total}`;
+        }
+
+        // Global Toast Notification (No alert block)
+        function showToast(text) {
+            const toast = document.getElementById('toast-box');
+            const tText = document.getElementById('toast-text');
+            
+            tText.textContent = text;
+            toast.classList.remove('scale-0', 'opacity-0');
+            toast.classList.add('scale-100', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('scale-100', 'opacity-100');
+                toast.classList.add('scale-0', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+
