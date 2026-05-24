@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -132,7 +133,7 @@
                     <div class="flex-1 flex justify-between items-center">
                         <div>
                             <p class="text-white/60 text-[10px] uppercase font-bold tracking-wider">General Rule</p>
-                            <p class="font-bold text-white text-[11px]">No Drinking & Safe Travel</p>
+                            <p class="font-bold text-white text-[11px]">Drive Safely & Respect Local Rules</p>
                         </div>
                         <span class="text-[10px] bg-sunset-600/30 text-sunset-300 px-2 py-0.5 rounded font-bold uppercase tracking-wider">Safe Trip</span>
                     </div>
@@ -445,7 +446,7 @@
                         time: "Nightlife / Dining",
                         title: "North Goa Hotspots",
                         subtitle: "Famous high-vibe clubs",
-                        desc: "Take a safe stroll near Club Titos, Vagalume, or SinQ. (Reminder: enjoy the music, ambiance, and keep it safe!)",
+                        desc: "Take a safe stroll near Club Titos, Vagalume, or SinQ. Enjoy the music, ambiance, and have fun safely!",
                         category: "Nightlife",
                         tag: "Party Beats",
                         map: "https://www.google.com/maps/search/?api=1&query=Club+Titos+Baga+Goa"
@@ -564,7 +565,7 @@
                         time: "Dinner Feast",
                         title: "Legendary Martin's Corner",
                         subtitle: "World Famous Goan Diner in Betalbatim",
-                        desc: "Indulge in live music, magnificent sea food preparations, and a bustling legendary Goan family vibe.",
+                        desc: "Indulge in live music, magnificent local preparations, and a bustling legendary Goan family vibe.",
                         category: "Food",
                         tag: "Must Eat Here",
                         map: "https://www.google.com/maps/search/?api=1&query=Martin's+Corner+Betalbatim+Goa"
@@ -621,7 +622,7 @@
                         time: "Afternoon Activity",
                         title: "Souvenir Hunting & Local Markets",
                         subtitle: "Panjim & Mapusa handicraft shopping",
-                        desc: "Collect Goan spices, local Feni, fresh cashews, and custom handicraft collectibles from Panjim boutique shops.",
+                        desc: "Collect Goan spices, fresh cashews, and custom handicraft collectibles from Panjim boutique shops.",
                         category: "Shopping",
                         tag: "Local Crafts",
                         map: "https://www.google.com/maps/search/?api=1&query=Fontainhas+Latin+Quarter+Panaji+Goa"
@@ -664,7 +665,7 @@
             // Food Places
             { name: "Mojigao", category: "food", sub: "Eco Jungle Cafe", desc: "Breakfast inside deep forest vibes in Assagao.", map: "https://www.google.com/maps/search/?api=1&query=Mojigao+Assagao+Goa" },
             { name: "Martin's Corner", category: "food", sub: "Legendary Goan Diner", desc: "Fabulous authentic local seafood, bustling music ambiance.", map: "https://www.google.com/maps/search/?api=1&query=Martin's+Corner+Betalbatim+Goa" },
-            { name: "Maka Zai", category: "food", sub: "Premium Goan Culinary", desc: "Authentic spices and handcrafted feni cocktails.", map: "https://www.google.com/maps/search/?api=1&query=Maka+Zai+Goan+Restaurant+Goa" },
+            { name: "Maka Zai", category: "food", sub: "Premium Goan Culinary", desc: "Authentic local specialties.", map: "https://www.google.com/maps/search/?api=1&query=Maka+Zai+Goan+Restaurant+Goa" },
             { name: "Artjuna", category: "food", sub: "Lifestyle Garden Cafe", desc: "Sourdough, Mediterranean, lush shaded garden in Anjuna.", map: "https://www.google.com/maps/search/?api=1&query=Artjuna+Anjuna+Goa" },
             { name: "Cafe Cotinga", category: "food", sub: "Boutique Pastel Bistro", desc: "Great dessert display, cozy warm lightning in Anjuna.", map: "https://www.google.com/maps/search/?api=1&query=Cafe+Cotinga+Anjuna+Goa" },
             { name: "Baba Au Rhum", category: "food", sub: "Iconic Forest Bakery", desc: "Famous pizzas, artisan croissants and bustling hipster vibe.", map: "https://www.google.com/maps/search/?api=1&query=Baba+Au+Rhum+Anjuna+Goa" },
@@ -944,7 +945,7 @@
             if(item.category === 'beaches') tags.push("Fresh Sea Breeze", "Relaxed Walk", "Pristine Sands");
             else if(item.category === 'food') tags.push("Local Delicacies", "Goan Spice", "Cozy Tables");
             else if(item.category === 'sunset') tags.push("Dramatic Horizon", "Golden Hour Highlight");
-            else if(item.category === 'nightlife') tags.push("Safe Dancing", "Bustling Beats", "Popular Spot");
+            else if(item.category === 'nightlife') tags.push("Bustling Beats", "Popular Spot");
 
             tags.forEach(t => {
                 featuresBox.innerHTML += `
@@ -1001,11 +1002,13 @@
             lucide.createIcons();
         }
 
+        // Checkbox status controller
         function toggleChecklistCheck(index) {
             customChecklist[index].checked = !customChecklist[index].checked;
             renderChecklist();
         }
 
+        // Custom checklist generator
         function addCustomChecklistItem() {
             const input = document.getElementById('new-item-input');
             const val = input.value.trim();
@@ -1031,7 +1034,7 @@
             document.getElementById('checklist-progress-badge').textContent = `${checkedCount}/${total}`;
         }
 
-        // Global Toast Notification (No alert block)
+        // Global Toast Notification
         function showToast(text) {
             const toast = document.getElementById('toast-box');
             const tText = document.getElementById('toast-text');
